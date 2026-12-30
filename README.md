@@ -4,11 +4,15 @@
 
 A reading layout for VS Code’s built-in Markdown Preview. Paragraphs stay in a centered column. A table, code listing, figure or equation can use the extra space on either side.
 
-![Two VS Code previews of notes on Einstein’s clock synchronization, in English and Chinese](examples/bilingual.png)
+![VS Code’s default Markdown Preview on the left and Light Reading on the right. Light Reading centers the title and narrows the text column in both light and dark themes.](examples/bilingual.png)
+
+Each pair shows the same Markdown file at the same window size, with the default preview on the left and Light Reading on the right. The screenshots use Light Modern and Dark Modern on Linux. Fonts vary by system.
+
+## Try it
 
 Open a Markdown file and run **Markdown: Open Preview** with `Ctrl+Shift+V` on Windows or Linux, or `⌘⇧V` on macOS. For a split view, run **Markdown: Open Preview to the Side**.
 
-Try the [English](examples/einstein.md) and [bilingual](examples/einstein.zh-CN.md) notes on § 1 of [Einstein’s 1905 paper](https://fourmilab.ch/etexts/einstein/specrel/specrel.pdf#page=3). Both use the same line height. The screenshots show Light Modern and Dark Modern on Linux. Fonts vary by system.
+The [English](examples/einstein.md) and [bilingual](examples/einstein.zh-CN.md) examples explore how Einstein synchronized two clocks in [his 1905 paper](https://fourmilab.ch/etexts/einstein/specrel/specrel.pdf#page=3). Both use the same line height.
 
 ## Reading layout
 
