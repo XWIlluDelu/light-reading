@@ -1,0 +1,119 @@
+{
+  "name": "light-reading",
+  "displayName": "Light Reading",
+  "description": "Light reading. Deep research. A focused Markdown preview with balanced typography, wide tables and room for equations.",
+  "publisher": "XWIlluDelu",
+  "version": "1.0.0",
+  "license": "CC0-1.0",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/XWIlluDelu/light-reading.git"
+  },
+  "engines": { "vscode": "^1.100.0" },
+  "categories": ["Other"],
+  "keywords": ["markdown", "preview", "reading", "typography", "research", "CJK"],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": true },
+    "virtualWorkspaces": true
+  },
+  "files": ["extension.js", "preview.css", "icon.png", "examples", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test",
+    "package": "npx --yes @vscode/vsce@4.1.1 package --no-dependencies"
+  },
+  "contributes": {
+    "markdown.previewStyles": ["./preview.css"],
+    "markdown.markdownItPlugins": true,
+    "configuration": {
+      "title": "Light Reading",
+      "properties": {
+        "lightReading.fontFamily": {
+          "type": "string",
+          "default": "",
+          "description": "Body font families, separated by commas. Leave blank to use the system font."
+        },
+        "lightReading.headingFontFamily": {
+          "type": "string",
+          "default": "",
+          "description": "Heading font families. Leave blank to follow the body."
+        },
+        "lightReading.codeFontFamily": {
+          "type": "string",
+          "default": "",
+          "description": "Font families for inline and fenced code. Leave blank to use the VS Code editor font."
+        },
+        "lightReading.fontSize": {
+          "type": "number",
+          "default": 16,
+          "minimum": 8,
+          "maximum": 40,
+          "description": "Body text size in pixels."
+        },
+        "lightReading.lineHeight": {
+          "type": "number",
+          "default": 1.625,
+          "minimum": 1,
+          "maximum": 3,
+          "description": "Body line height as a multiple of the font size, shared by all languages."
+        },
+        "lightReading.contentWidth": {
+          "type": "integer",
+          "default": 600,
+          "minimum": 240,
+          "maximum": 2400,
+          "description": "Maximum paragraph width in pixels. Tables, figures, code and equations get up to 200 extra pixels."
+        }
+      }
+    },
+    "colors": [
+      {
+        "id": "lightReading.background",
+        "description": "Markdown preview background.",
+        "defaults": { "light": "editor.background", "dark": "editor.background", "highContrast": "editor.background" }
+      },
+      {
+        "id": "lightReading.foreground",
+        "description": "Body text.",
+        "defaults": { "light": "editor.foreground", "dark": "editor.foreground", "highContrast": "editor.foreground" }
+      },
+      {
+        "id": "lightReading.heading",
+        "description": "Heading text.",
+        "defaults": { "light": "lightReading.foreground", "dark": "lightReading.foreground", "highContrast": "editor.foreground" }
+      },
+      {
+        "id": "lightReading.link",
+        "description": "Links in the preview.",
+        "defaults": { "light": "#2454aa", "dark": "#9ebfff", "highContrast": "textLink.foreground" }
+      },
+      {
+        "id": "lightReading.linkHover",
+        "description": "Hovered and focused links.",
+        "defaults": { "light": "lightReading.link", "dark": "lightReading.link", "highContrast": "textLink.activeForeground" }
+      },
+      {
+        "id": "lightReading.muted",
+        "description": "Captions, metadata, list markers and table headers.",
+        "defaults": { "light": "#666666", "dark": "descriptionForeground", "highContrast": "descriptionForeground" }
+      },
+      {
+        "id": "lightReading.rule",
+        "description": "Rules, quote borders and table dividers.",
+        "defaults": { "light": "#e5e7eb", "dark": "#ffffff17", "highContrast": "contrastBorder" }
+      },
+      {
+        "id": "lightReading.panel",
+        "description": "Table and code backgrounds.",
+        "defaults": { "light": "textCodeBlock.background", "dark": "textCodeBlock.background", "highContrast": "textCodeBlock.background" }
+      },
+      {
+        "id": "lightReading.accent",
+        "description": "Table row hover tint.",
+        "defaults": { "light": "#1f5ea8", "dark": "#76a9fa", "highContrast": "focusBorder" }
+      }
+    ]
+  }
+}
