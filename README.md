@@ -33,32 +33,33 @@ Search Settings for `@ext:XWIlluDelu.light-reading`. All settings are optional. 
 | `lightReading.lineHeight` | 1.625 | Body line height as a multiple of font size |
 | `lightReading.contentWidth` | 600 | Maximum paragraph width in pixels |
 
-For a personal font stack, use installed families in order of preference. Paste the entries you want into your user settings.
+## Colors
+
+The preview uses your theme’s foreground, background and code block colors. Links are dark blue on light themes and light blue on dark themes. On hover or keyboard focus, links keep their color and gain an underline.
+
+Use `workbench.colorCustomizations` to override `lightReading.link` or `lightReading.linkHover`. The other color IDs are `lightReading.background`, `lightReading.foreground`, `lightReading.heading`, `lightReading.muted`, `lightReading.panel`, `lightReading.rule` and `lightReading.accent` (table row hover). Remove an entry to restore its default.
+
+## Example settings
+
+This example uses Lato for body text, Adwaita Sans for headings, Noto Sans CJK SC for Simplified Chinese and Maple Mono for code. The fonts apply across themes. The two shades of ultramarine apply only to links in Light Modern and Dark Modern.
+
+Choose fonts installed on your system. If your user `settings.json` already contains `workbench.colorCustomizations`, merge the link colors into the corresponding theme entries.
 
 ```json
 {
   "lightReading.fontFamily": "Lato, Noto Sans CJK SC, sans-serif",
   "lightReading.headingFontFamily": "Adwaita Sans, Noto Sans CJK SC, sans-serif",
-  "lightReading.codeFontFamily": "Maple Mono NF CN, monospace"
-}
-```
-
-## Colors
-
-The preview starts with the editor background and foreground, the theme’s code background, and light or dark link accents. Set individual colors under `workbench.colorCustomizations`. For example, to change links only in Dark Modern, merge this entry into your settings.
-
-```json
-{
+  "lightReading.codeFontFamily": "Maple Mono NF CN, monospace",
   "workbench.colorCustomizations": {
+    "[Light Modern]": {
+      "lightReading.link": "#323DA4"
+    },
     "[Dark Modern]": {
-      "lightReading.link": "#B4AEFF",
-      "lightReading.linkHover": "#D4CFFF"
+      "lightReading.link": "#97AAF3"
     }
   }
 }
 ```
-
-The other color IDs are `lightReading.background`, `lightReading.foreground`, `lightReading.heading`, `lightReading.muted`, `lightReading.panel`, `lightReading.rule` and `lightReading.accent` (table row hover). To reset a color, remove its entry.
 
 ## Build
 
